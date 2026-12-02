@@ -2,7 +2,9 @@
 
 A browser app for middle school students. The world morphs between nine map projections, and 55 circles that are all the same real size (500-mile radius) show how each projection stretches area, shape and distance.
 
-**Live app:** https://jsawle.github.io/projection-lab/ (v1.5.3)
+**Live app:** https://jsawle.github.io/projection-lab/ (v1.5.4)
+
+**Esri server copy:** https://web.bd.esri.com/edu/K12/ProjectionLab/index.html (S3 + CloudFront; upload `index.html` by hand after each release, with Cache-Control `no-cache`)
 
 - Esri World Imagery that morphs with the map, with same-size circles and a white measuring circle; Greenland and Africa are highlighted
 - Map labels for the white circle's latitude and stretch direction, the Equator and 60° lines, South America, Antarctica and the North Pole, kept on the map and apart
