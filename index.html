@@ -691,7 +691,7 @@ kbd { font-family: var(--font-data); font-size: 0.85em; border: 1px solid var(--
     <h3>Web addresses it needs</h3>
     <p>If the lab won’t load at school, ask IT to allow these addresses:</p>
     <ul id="hostList">
-      <li><b>jsawle.github.io</b>: the lab itself</li>
+      <li><b id="selfHost">This page’s own address</b>: the lab itself</li>
       <li><b>js.arcgis.com</b>: the ArcGIS Maps SDK, which projects the maps (needed)</li>
       <li><b>services.arcgis.com</b>: the country outlines (needed)</li>
       <li><b>services.arcgisonline.com</b>: the satellite picture (without it the lab still works, with plain colors)</li>
@@ -715,7 +715,7 @@ kbd { font-family: var(--font-data); font-size: 0.85em; border: 1px solid var(--
    Versions: app + one version per model. Bump a model's version when
    its maths or data handling changes, and the app version every release.
    ================================================================== */
-const APP_VERSION = '1.5.3';
+const APP_VERSION = '1.5.4';
 const SDK_VERSION = '5.1';
 const MODELS = {
   morph:   { name: 'Morph engine',       v: '1.6', what: 'Slides every projected point from one map to the next (eased, 2 seconds). The satellite picture is moved on the graphics card. Can be switched off. Morphs to and from Spilhaus use the satellite triangles split along its cut, so the world opens along that line. One animation loop runs at a time, however fast you switch maps.' },
@@ -973,6 +973,8 @@ updateZoomUI();
 $('probeVer').textContent = 'v' + MODELS.probe.v;
 $('countryVer').textContent = 'v' + MODELS.country.v;
 buildVersionTable();
+// The lab's own address for school web filters: whichever server it is loaded from (GitHub Pages or Esri's S3/CloudFront)
+if (location.hostname) $('selfHost').textContent = location.hostname;
 resize();
 new ResizeObserver(() => resize()).observe(stage);
 
